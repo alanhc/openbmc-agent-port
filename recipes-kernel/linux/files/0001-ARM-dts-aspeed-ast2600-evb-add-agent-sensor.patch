@@ -1,0 +1,23 @@
+From: agent-port demo <demo@example.com>
+Subject: [PATCH] ARM: dts: aspeed: ast2600-evb: add agent-sensor node
+
+---
+ arch/arm/boot/dts/aspeed/aspeed-ast2600-evb.dts | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/arch/arm/boot/dts/aspeed/aspeed-ast2600-evb.dts b/arch/arm/boot/dts/aspeed/aspeed-ast2600-evb.dts
+--- a/arch/arm/boot/dts/aspeed/aspeed-ast2600-evb.dts
++++ b/arch/arm/boot/dts/aspeed/aspeed-ast2600-evb.dts
+@@ -10,6 +10,12 @@
+ 	model = "AST2600 EVB";
+ 	compatible = "aspeed,ast2600-evb", "aspeed,ast2600";
+ 
++	agent-sensor {
++		compatible = "demo,agent-sensor";
++		label = "evb-temp";
++		demo,scale = <100>;
++	};
++
+ 	aliases {
+ 		serial4 = &uart5;
+ 	};

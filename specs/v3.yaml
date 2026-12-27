@@ -1,0 +1,16 @@
+# 進版規格：每一版 OpenBMC 對 agent-sensor 的要求
+version: v3
+openbmc_commit: ab101d8e06      # linux-aspeed dev-6.18 (6.18.38)
+machine: evb-ast2600
+
+driver:
+  rev: 3
+
+dt:                              # /agent-sensor node 的完整內容
+  label: "bmc-inlet"             # label 改名
+  demo,gain: 250
+  demo,offset: 7                 # 新增屬性（必填）
+
+expect_kmsg:
+  - "rev=3 label=bmc-inlet gain=250 offset=7"
+  - "bmc-inlet sample=10507"     # 42 * gain + offset

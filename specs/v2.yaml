@@ -1,0 +1,15 @@
+# 進版規格：每一版 OpenBMC 對 agent-sensor 的要求
+version: v2
+openbmc_commit: 0d81f69fba      # linux-aspeed dev-6.12 (6.12.63)
+machine: evb-ast2600
+
+driver:
+  rev: 2
+
+dt:                              # /agent-sensor node 的完整內容
+  label: "evb-temp"
+  demo,gain: 250                 # binding 變更：demo,scale 改名為 demo,gain
+
+expect_kmsg:
+  - "rev=2 label=evb-temp gain=250"
+  - "evb-temp sample=10500"      # 42 * gain

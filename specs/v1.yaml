@@ -1,0 +1,15 @@
+# 進版規格：每一版 OpenBMC 對 agent-sensor 的要求
+version: v1
+openbmc_commit: a8aeb80556      # linux-aspeed dev-6.6 (6.6.106)
+machine: evb-ast2600
+
+driver:
+  rev: 1
+
+dt:                              # /agent-sensor node 的完整內容
+  label: "evb-temp"
+  demo,scale: 100
+
+expect_kmsg:                     # 開機後 dmesg 必須出現的子字串
+  - "rev=1 label=evb-temp scale=100"
+  - "evb-temp sample=4200"       # 42 * scale
