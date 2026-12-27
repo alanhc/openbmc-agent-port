@@ -1,0 +1,613 @@
+qemu-system-arm: warning: nic ftgmac100.1 has no peer
+qemu-system-arm: warning: nic ftgmac100.2 has no peer
+qemu-system-arm: warning: nic ftgmac100.3 has no peer
+
+U-Boot SPL 2019.04 (May 23 2025 - 06:46:26 +0000)
+Trying to boot from RAM
+
+
+U-Boot 2019.04 (May 23 2025 - 06:46:26 +0000)
+
+SOC: AST2600-A3 
+eSPI Mode: SIO:Enable : SuperIO-2e
+Eth: MAC0: RGMII, MAC1: RGMII, MAC2: RGMII, MAC3: RGMII
+Model: AST2600 EVB
+DRAM:  already initialized, 1008 MiB (capacity:1024 MiB, VGA:64 MiB, ECC:off)
+MMC:   
+
+sdhci_slot0@100: 1, sdhci_slot1@200: 2, emmc_slot0@100: 0
+Loading Environment from SPI Flash... SF: Detected mx66u51235f with page size 256 Bytes, erase size 4 KiB, total 64 MiB
+*** Warning - bad CRC, using default environment
+
+In:    serial@1e784000
+Out:   serial@1e784000
+Err:   serial@1e784000
+Model: AST2600 EVB
+Net:   
+Warning: ftgmac@1e660000 (eth0) using random MAC address - 6a:a7:6d:13:57:78
+eth0: ftgmac@1e660000
+Warning: ftgmac@1e680000 (eth1) using random MAC address - 16:85:be:67:81:73
+, eth1: ftgmac@1e680000
+Warning: ftgmac@1e670000 (eth2) using random MAC address - 82:d3:ab:fe:01:c0
+, eth2: ftgmac@1e670000
+Warning: ftgmac@1e690000 (eth3) using random MAC address - 3e:29:bd:a7:45:c5
+, eth3: ftgmac@1e690000
+Hit any key to stop autoboot:  2  1  0 
+## Loading kernel from FIT Image at 83000000 ...
+   Using 'conf-aspeed-ast2600-evb.dtb' configuration
+   Verifying Hash Integrity ... OK
+   Trying 'kernel-1' kernel subimage
+     Description:  Linux kernel
+     Type:         Kernel Image
+     Compression:  uncompressed
+     Data Start:   0x8300011c
+     Data Size:    4307064 Bytes = 4.1 MiB
+     Architecture: ARM
+     OS:           Linux
+     Load Address: 0x80001000
+     Entry Point:  0x80001000
+     Hash algo:    sha256
+     Hash value:   62a8e00f703ce95cedf0ff78a52cefed96c6117721239087e3ad6f2d8f448935
+   Verifying Hash Integrity ... sha256+ OK
+## Loading ramdisk from FIT Image at 83000000 ...
+   Using 'conf-aspeed-ast2600-evb.dtb' configuration
+   Verifying Hash Integrity ... OK
+   Trying 'ramdisk-1' ramdisk subimage
+     Description:  obmc-phosphor-initramfs
+     Type:         RAMDisk Image
+     Compression:  uncompressed
+     Data Start:   0x834257cc
+     Data Size:    1075724 Bytes = 1 MiB
+     Architecture: ARM
+     OS:           Linux
+     Load Address: unavailable
+     Entry Point:  unavailable
+     Hash algo:    sha256
+     Hash value:   75bf1053ff49799fd953f5e215b8b60e2185c91269680891f164b77852069391
+   Verifying Hash Integrity ... sha256+ OK
+## Loading fdt from FIT Image at 83000000 ...
+   Using 'conf-aspeed-ast2600-evb.dtb' configuration
+   Verifying Hash Integrity ... OK
+   Trying 'fdt-aspeed-ast2600-evb.dtb' fdt subimage
+     Description:  Flattened Device Tree blob
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x8341baa8
+     Data Size:    40023 Bytes = 39.1 KiB
+     Architecture: ARM
+     Hash algo:    sha256
+     Hash value:   9d7005995e5d7323780958e7f076130976f15219d01f975b5b9dea46d5ae2c29
+   Verifying Hash Integrity ... sha256+ OK
+   Booting using the fdt blob at 0x8341baa8
+   Loading Kernel Image ... OK
+   Loading Ramdisk to 8fef9000, end 8ffffa0c ... OK
+   Loading Device Tree to 8feec000, end 8fef8c56 ... OK
+
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0xf00
+[    0.000000] Linux version 6.12.63-ccf6159-dirty-37e9970-00303-g37e9970766ff (oe-user@oe-host) (arm-openbmc-linux-gnueabi-gcc (GCC) 15.1.0, GNU ld (GNU Binutils) 2.44.0.20250429) #1 SMP Mon Jan  5 03:00:38 UTC 2026
+[    0.000000] CPU: ARMv7 Processor [410fc075] revision 5 (ARMv7), cr=10c5387d
+[    0.000000] CPU: div instructions available: patching division code
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+[    0.000000] OF: fdt: Machine model: AST2600 EVB
+[    0.000000] Memory policy: Data cache writealloc
+[    0.000000] Reserved memory: created CMA memory pool at 0xbb000000, size 64 MiB
+[    0.000000] OF: reserved mem: initialized node video, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0xbb000000..0xbeffffff (65536 KiB) map reusable video
+[    0.000000] Reserved memory: created CMA memory pool at 0xba000000, size 16 MiB
+[    0.000000] OF: reserved mem: initialized node framebuffer, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0xba000000..0xbaffffff (16384 KiB) map reusable framebuffer
+[    0.000000] cma: Reserved 16 MiB at 0xb9000000 on node -1
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000080000000-0x00000000beffffff]
+[    0.000000]   HighMem  empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080000000-0x00000000beffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x00000000beffffff]
+[    0.000000] percpu: Embedded 19 pages/cpu s45260 r8192 d24372 u77824
+[    0.000000] Kernel command line: console=ttyS4,115200n8 root=/dev/ram rw
+[    0.000000] Dentry cache hash table entries: 131072 (order: 7, 524288 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 258048
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] ftrace: allocating 31349 entries in 92 pages
+[    0.000000] ftrace: allocated 92 pages with 4 groups
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] RCU Tasks Rude: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer(s) running at 1200.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x1fffffffffffffff max_cycles: 0x114c1bbbeec, max_idle_ns: 440795229572 ns
+[    0.000080] sched_clock: 61 bits at 1200MHz, resolution 0ns, wraps every 2199023255551ns
+[    0.000153] Switching to timer-based delay loop, resolution 0ns
+[    0.002779] Calibrating delay loop (skipped), value calculated using timer frequency.. 2400.00 BogoMIPS (lpj=12000000)
+[    0.002864] CPU: Testing write buffer coherency: ok
+[    0.003526] pid_max: default: 32768 minimum: 301
+[    0.008336] Mount-cache hash table entries: 2048 (order: 1, 8192 bytes, linear)
+[    0.008359] Mountpoint-cache hash table entries: 2048 (order: 1, 8192 bytes, linear)
+[    0.029302] Setting up static identity map for 0x80100000 - 0x80100060
+[    0.029775] rcu: Hierarchical SRCU implementation.
+[    0.029792] rcu: 	Max phase no-delay instances is 1000.
+[    0.030628] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.032447] ASPEED AST2600 rev A3 (05030303)
+[    0.033399] smp: Bringing up secondary CPUs ...
+[    0.037087] smp: Brought up 1 node, 2 CPUs
+[    0.037138] SMP: Total of 2 processors activated (4800.00 BogoMIPS).
+[    0.037163] CPU: All CPU(s) started in SVC mode.
+[    0.040565] Memory: 905936K/1032192K available (9216K kernel code, 868K rwdata, 2500K rodata, 1024K init, 184K bss, 24828K reserved, 98304K cma-reserved, 0K highmem)
+[    0.046134] devtmpfs: initialized
+[    0.056089] VFP support v0.3: implementor 41 architecture 2 part 30 variant 7 rev 5
+[    0.066552] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.066946] futex hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    0.071692] pinctrl core: initialized pinctrl subsystem
+[    0.082875] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.088793] DMA: preallocated 256 KiB pool for atomic coherent allocations
+[    0.091585] hw-breakpoint: found 5 (+1 reserved) breakpoint and 4 watchpoint registers.
+[    0.091634] hw-breakpoint: maximum watchpoint size is 8 bytes.
+[    0.101499] /ahb/interrupt-controller@40461000: Fixed dependency cycle(s) with /ahb/interrupt-controller@40461000
+[    0.128138] AST2600 secure boot disabled
+[    0.129009] SCSI subsystem initialized
+[    0.129532] usbcore: registered new interface driver usbfs
+[    0.129686] usbcore: registered new interface driver hub
+[    0.129753] usbcore: registered new device driver usb
+[    0.129925] mc: Linux media interface: v0.10
+[    0.129974] videodev: Linux video capture interface: v2.00
+[    0.130030] pps_core: LinuxPPS API ver. 1 registered
+[    0.130038] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.130065] PTP clock support registered
+[    0.130092] EDAC MC: Ver: 3.0.0
+[    0.136129] mctp: management component transport protocol core
+[    0.136141] NET: Registered PF_MCTP protocol family
+[    0.141898] clocksource: Switched to clocksource arch_sys_counter
+[    0.149167] NET: Registered PF_INET protocol family
+[    0.149750] IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.152321] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.152360] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.152397] TCP established hash table entries: 8192 (order: 3, 32768 bytes, linear)
+[    0.152485] TCP bind hash table entries: 8192 (order: 5, 131072 bytes, linear)
+[    0.152581] TCP: Hash tables configured (established 8192 bind 8192)
+[    0.153111] UDP hash table entries: 512 (order: 2, 16384 bytes, linear)
+[    0.153216] UDP-Lite hash table entries: 512 (order: 2, 16384 bytes, linear)
+[    0.153926] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.156939] workingset: timestamp_bits=30 max_order=18 bucket_order=0
+[    0.161925] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.163022] jffs2: version 2.2. (SUMMARY)  © 2001-2006 Red Hat, Inc.
+[    0.164562] Unpacking initramfs...
+[    0.166482] NET: Registered PF_ALG protocol family
+[    0.166763] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 247)
+[    0.166973] io scheduler bfq registered
+[    0.180268] Serial: 8250/16550 driver, 6 ports, IRQ sharing enabled
+[    0.187151] printk: legacy console [ttyS4] disabled
+[    0.209857] 1e784000.serial: ttyS4 at MMIO 0x1e784000 (irq = 33, base_baud = 1500000) is a 16550A
+[    0.211211] printk: legacy console [ttyS4] enabled
+[    0.222047] aspeed_gfx 1e6e6000.display: assigned reserved memory node framebuffer
+[    0.236901] [drm] Initialized aspeed-gfx-drm 1.0.0 for 1e6e6000.display on minor 0
+[    0.245185] loop: module loaded
+[    0.279976] spi-aspeed-smc 1e620000.spi: CE0 read buswidth:4 [0x406c0641]
+[    0.357035] Freeing initrd memory: 1052K
+[    0.409676] 5 fixed-partitions partitions found on MTD device bmc
+[    0.409820] Creating 5 MTD partitions on "bmc":
+[    0.409977] 0x000000000000-0x0000000e0000 : "u-boot"
+[    0.411288] 0x0000000e0000-0x000000100000 : "u-boot-env"
+[    0.412329] 0x000000100000-0x000000a00000 : "kernel"
+[    0.413106] 0x000000a00000-0x000002a00000 : "rofs"
+[    0.414049] 0x000002a00000-0x000004000000 : "rwfs"
+[    0.419973] spi-aspeed-smc 1e630000.spi: Calibration area too uniform, using low speed
+[    0.420102] spi-aspeed-smc 1e630000.spi: CE0 read buswidth:4 [0x406c0041]
+[    0.507148] ftgmac100 1e660000.ethernet: Read MAC address 6a:a7:6d:13:57:78 from chip
+[    0.508099] RTL8211E Gigabit Ethernet 1e650000.mdio-1:00: attached PHY driver (mii_bus:phy_addr=1e650000.mdio-1:00, irq=POLL)
+[    0.509086] ftgmac100 1e660000.ethernet eth0: irq 35, mapped at (ptrval)
+[    0.509456] ftgmac100 1e680000.ethernet: Read MAC address 16:85:be:67:81:73 from chip
+[    0.509630] RTL8211E Gigabit Ethernet 1e650008.mdio-1:00: attached PHY driver (mii_bus:phy_addr=1e650008.mdio-1:00, irq=POLL)
+[    0.510286] ftgmac100 1e680000.ethernet eth1: irq 36, mapped at (ptrval)
+[    0.510594] ftgmac100 1e670000.ethernet: Read MAC address 82:d3:ab:fe:01:c0 from chip
+[    0.510781] RTL8211E Gigabit Ethernet 1e650010.mdio-1:00: attached PHY driver (mii_bus:phy_addr=1e650010.mdio-1:00, irq=POLL)
+[    0.511207] ftgmac100 1e670000.ethernet eth2: irq 37, mapped at (ptrval)
+[    0.511638] ftgmac100 1e690000.ethernet: Read MAC address 3e:29:bd:a7:45:c5 from chip
+[    0.511905] RTL8211E Gigabit Ethernet 1e650018.mdio-1:00: attached PHY driver (mii_bus:phy_addr=1e650018.mdio-1:00, irq=POLL)
+[    0.512382] ftgmac100 1e690000.ethernet eth3: irq 38, mapped at (ptrval)
+[    0.512613] MCTP I2C interface driver
+[    0.512748] usbcore: registered new interface driver mctp-usb
+[    0.513236] usbcore: registered new interface driver usb-storage
+[    0.534687] ehci-platform 1e6a3000.usb: EHCI Host Controller
+[    0.534996] ehci-platform 1e6a3000.usb: new USB bus registered, assigned bus number 1
+[    0.537418] aspeed_vhub 1e6a0000.usb-vhub: Initialized virtual hub in USB2 mode
+[    0.538743] aspeed-rtc 1e781000.rtc: registered as rtc0
+[    0.538860] aspeed-rtc 1e781000.rtc: hctosys: unable to read the hardware clock
+[    0.539207] i2c_dev: i2c /dev entries driver
+[    0.540763] aspeed-i2c-bus 1e78a080.i2c: i2c bus 0 registered, irq 41
+[    0.541578] aspeed-i2c-bus 1e78a100.i2c: i2c bus 1 registered, irq 42
+[    0.542070] ehci-platform 1e6a3000.usb: irq 39, io mem 0x1e6a3000
+[    0.542251] aspeed-i2c-bus 1e78a180.i2c: i2c bus 2 registered, irq 43
+[    0.542721] aspeed-i2c-bus 1e78a200.i2c: i2c bus 3 registered, irq 44
+[    0.543201] aspeed-i2c-bus 1e78a280.i2c: i2c bus 4 registered, irq 45
+[    0.543785] aspeed-i2c-bus 1e78a300.i2c: i2c bus 5 registered, irq 46
+[    0.544227] aspeed-i2c-bus 1e78a380.i2c: i2c bus 6 registered, irq 47
+[    0.547789] at24 7-0050: 1024 byte 24c08 EEPROM, writable, 16 bytes/write
+[    0.547965] aspeed-i2c-bus 1e78a400.i2c: i2c bus 7 registered, irq 48
+[    0.548654] aspeed-i2c-bus 1e78a480.i2c: i2c bus 8 registered, irq 49
+[    0.549170] aspeed-i2c-bus 1e78a500.i2c: i2c bus 9 registered, irq 50
+[    0.549651] aspeed-i2c-bus 1e78a680.i2c: i2c bus 12 registered, irq 51
+[    0.550113] aspeed-i2c-bus 1e78a700.i2c: i2c bus 13 registered, irq 52
+[    0.550577] aspeed-i2c-bus 1e78a780.i2c: i2c bus 14 registered, irq 53
+[    0.551035] aspeed-i2c-bus 1e78a800.i2c: i2c bus 15 registered, irq 54
+[    0.552227] aspeed-video 1e700000.video: irq 55
+[    0.552376] aspeed-video 1e700000.video: assigned reserved memory node video
+[    0.553320] aspeed-video 1e700000.video: alloc mem size(24576) at 0xbb000000 for jpeg header
+[    0.555808] Driver for 1-wire Dallas network protocol.
+[    0.557613] lm75 8-004d: hwmon0: sensor 'lm75'
+[    0.558639] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@lists.linux.dev
+[    0.559466] aspeed-edac 1e6e0000.sdram: ECC mode is not configured in u-boot
+[    0.559598] aspeed-edac 1e6e0000.sdram: probe with driver aspeed-edac failed with error -1
+[    0.560676] sdhci: Secure Digital Host Controller Interface driver
+[    0.560765] sdhci: Copyright(c) Pierre Ossman
+[    0.560832] sdhci-pltfm: SDHCI platform and OF driver helper
+[    0.561318] usbcore: registered new interface driver usbhid
+[    0.561400] usbhid: USB HID core driver
+[    0.561693] ehci-platform 1e6a3000.usb: USB 2.0 started, EHCI 1.00
+[    0.562977] NET: Registered PF_INET6 protocol family
+[    0.564055] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.12
+[    0.564208] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.564312] usb usb1: Product: EHCI Host Controller
+[    0.564390] usb usb1: Manufacturer: Linux 6.12.63-ccf6159-dirty-37e9970-00303-g37e9970766ff ehci_hcd
+[    0.564515] usb usb1: SerialNumber: 1e6a3000.usb
+[    0.568257] sdhci-aspeed 1e750100.sdhci: Configured for slot 0
+[    0.568442] hub 1-0:1.0: USB hub found
+[    0.569835] hub 1-0:1.0: 6 ports detected
+[    0.570595] Segment Routing with IPv6
+[    0.570781] In-situ OAM (IOAM) with IPv6
+[    0.571123] NET: Registered PF_PACKET protocol family
+[    0.571209] 8021q: 802.1Q VLAN Support v1.8
+[    0.571588] Registering SWP/SWPB emulation handler
+[    0.587745] printk: legacy console [netcon0] enabled
+[    0.587889] netconsole: network logging started
+[    0.588813] clk: Disabling unused clocks
+[    0.618069] mmc0: SDHCI controller on 1e750100.sdhci [1e750100.sdhci] using ADMA
+[    0.655194] Freeing unused kernel image (initmem) memory: 1024K
+[    0.670671] Run /init as init process
+rofs = mtd4 squashfs   rwfs = mtd5 jffs2
+[    0.686718] mmc0: Failed to initialize a non-removable card
+[    1.480337] jffs2: notice: (126) jffs2_build_xattr_subsystem: complete building xattr subsystem, 0 of xdatum (0 unchecked, 0 orphan) and 0 of xref (0 dead, 0 orphan) found.
+find: run/initramfs/rw/cow/var/lib/systemd/random-seed: No such file or directory
+Fri Mar  9 12:35:01 UTC 2018
+[    1.643720] overlayfs: upper fs does not support tmpfile.
+[    1.645756] overlayfs: upper fs does not support RENAME_WHITEOUT.
+[    3.159438] systemd[1]: System time advanced to built-in epoch: Thu 2025-04-03 20:34:29 UTC
+[!p]104[?7h[    3.478826] systemd[1]: systemd 257.5 running in system mode (+PAM -AUDIT -SELINUX -APPARMOR -IMA +IPE -SMACK +SECCOMP -GCRYPT -GNUTLS -OPENSSL -ACL +BLKID -CURL -ELFUTILS -FIDO2 -IDN2 -IDN -IPTC -KMOD -LIBCRYPTSETUP -LIBCRYPTSETUP_PLUGINS +LIBFDISK -PCRE2 -PWQUALITY -P11KIT -QRENCODE -TPM2 -BZIP2 -LZ4 -XZ -ZLIB +ZSTD -BPF_FRAMEWORK -BTF -XKBCOMMON -UTMP -SYSVINIT -LIBARCHIVE)
+[    3.482311] systemd[1]: Detected architecture arm.
+
+[0;1;39mWelcome to [0m[1mPhosphor OpenBMC (Phosphor OpenBMC Project Reference Distro) 3.0.0-dev[0m[0;1;39m![0m
+
+[    3.538861] systemd[1]: Hostname set to <evb-ast2600>.
+[    3.568966] systemd[1]: Initializing machine ID from random generator.
+[    3.756488] systemd[1]: Using hardware watchdog 'aspeed_wdt', version 0, device /dev/watchdog0
+[    3.757213] systemd[1]: Watchdog running with a hardware timeout of 2min.
+[    3.757671] systemd[1]: Watchdog: reading from /sys/dev/char/248:0/pretimeout_governor
+[    3.758303] systemd[1]: Watchdog: failed to read pretimeout governor: No such file or directory
+[    3.758641] systemd[1]: Watchdog: setting pretimeout_governor to 'panic' via '/sys/dev/char/248:0/pretimeout_governor'
+[    3.759079] systemd[1]: Failed to set watchdog pretimeout_governor to 'panic': No such file or directory
+[    3.759345] systemd[1]: Failed to set watchdog pretimeout governor to 'panic', ignoring: No such file or directory
+[    5.517387] systemd[1]: /usr/lib/systemd/system/bmcweb.service:14: StateDirectory= path is absolute, ignoring: /home/root
+[    6.481230] systemd[1]: Queued start job for default target Multi-User System.
+[    6.530066] systemd[1]: Created slice Slice /system/getty.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/getty[0m.
+[    6.535830] systemd[1]: Created slice Slice /system/mapper-wait.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/mapper-wait[0m.
+[    6.539525] systemd[1]: Created slice Slice /system/modprobe.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/modprobe[0m.
+[    6.543419] systemd[1]: Created slice Slice /system/obmc-led-group-start.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/obmc-led-group-start[0m.
+[    6.547297] systemd[1]: Created slice Slice /system/phosphor-certificate-manager.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/phosphor-certificate-manager[0m.
+[    6.551153] systemd[1]: Created slice Slice /system/phosphor-discover-system-state.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/phosphor-discover-system-state[0m.
+[    6.555156] systemd[1]: Created slice Slice /system/phosphor-ipmi-net.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/phosphor-ipmi-net[0m.
+[    6.559004] systemd[1]: Created slice Slice /system/phosphor-reset-chassis-on.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/phosphor-reset-chassis-on[0m.
+[    6.563166] systemd[1]: Created slice Slice /system/phosphor-reset-chassis-running.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/phosphor-reset-chassis-running[0m.
+[    6.567080] systemd[1]: Created slice Slice /system/phosphor-reset-host-running.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/phosphor-reset-host-running[0m.
+[    6.570739] systemd[1]: Created slice Slice /system/serial-getty.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/serial-getty[0m.
+[    6.574683] systemd[1]: Created slice Slice /system/xyz.openbmc_project.State.Chassis.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/xyz.openbmc_project.State.Chassis[0m.
+[    6.578543] systemd[1]: Created slice Slice /system/xyz.openbmc_project.State.Host.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/xyz.openbmc_project.State.Host[0m.
+[    6.581368] systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39mDispatch Password Requests to Console Directory Watch[0m.
+[    6.583513] systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39mForward Password Requests to Wall Directory Watch[0m.
+[    6.585151] systemd[1]: Expecting device /dev/ttyS4...
+         Expecting device [0;1;39m/dev/ttyS4[0m...
+[    6.586364] systemd[1]: Expecting device /sys/subsystem/net/devices/eth0...
+         Expecting device [0;1;39m/sys/subsystem/net/devices/eth0[0m...
+[    6.587538] systemd[1]: Reached target MCTP local network configuration.
+[[0;32m  OK  [0m] Reached target [0;1;39mMCTP local network configuration[0m.
+[    6.588782] systemd[1]: Reached target Host0 running after reset.
+[[0;32m  OK  [0m] Reached target [0;1;39mHost0 running after reset[0m.
+[    6.589876] systemd[1]: Reached target Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mPath Units[0m.
+[    6.590896] systemd[1]: Reached target Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mRemote File Systems[0m.
+[    6.592129] systemd[1]: Reached target Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mSlice Units[0m.
+[    6.593170] systemd[1]: Reached target Swaps.
+[[0;32m  OK  [0m] Reached target [0;1;39mSwaps[0m.
+[    6.596491] systemd[1]: Listening on Syslog Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39mSyslog Socket[0m.
+[    6.608196] systemd[1]: Listening on Process Core Dump Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39mProcess Core Dump Socket[0m.
+[    6.615514] systemd[1]: Listening on Credential Encryption/Decryption.
+[[0;32m  OK  [0m] Listening on [0;1;39mCredential Encryption/Decryption[0m.
+[    6.643991] systemd[1]: Journal Audit Socket was skipped because of an unmet condition check (ConditionSecurity=audit).
+[    6.646304] systemd[1]: Listening on Journal Socket (/dev/log).
+[[0;32m  OK  [0m] Listening on [0;1;39mJournal Socket (/dev/log)[0m.
+[    6.648808] systemd[1]: Listening on Journal Sockets.
+[[0;32m  OK  [0m] Listening on [0;1;39mJournal Sockets[0m.
+[    6.651545] systemd[1]: Listening on Network Service Netlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39mNetwork Service Netlink Socket[0m.
+[    6.654155] systemd[1]: Listening on udev Control Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39mudev Control Socket[0m.
+[    6.656009] systemd[1]: Listening on udev Kernel Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39mudev Kernel Socket[0m.
+[    6.658413] systemd[1]: Huge Pages File System was skipped because of an unmet condition check (ConditionPathExists=/sys/kernel/mm/hugepages).
+[    6.659926] systemd[1]: POSIX Message Queue File System was skipped because of an unmet condition check (ConditionPathExists=/proc/sys/fs/mqueue).
+[    6.687896] systemd[1]: Mounting Kernel Debug File System...
+         Mounting [0;1;39mKernel Debug File System[0m...
+[    6.696175] systemd[1]: Mounting Kernel Trace File System...
+         Mounting [0;1;39mKernel Trace File System[0m...
+[    6.712640] systemd[1]: Mounting Temporary Directory /tmp...
+         Mounting [0;1;39mTemporary Directory /tmp[0m...
+[    6.733923] systemd[1]: Starting Load Kernel Module agent-sensor...
+         Starting [0;1;39mLoad Kernel Module agent-sensor[0m...
+[    6.763194] systemd[1]: Starting Load Kernel Module configfs...
+         Starting [0;1;39mLoad Kernel Module configfs[0m...
+[    6.803187] systemd[1]: Starting Load Kernel Module efi_pstore...
+         Starting [0;1;39mLoad Kernel Module efi_pstore[0m...
+[    6.913073] systemd[1]: Starting Load Kernel Module fuse...
+         Starting [0;1;39mLoad Kernel Module fuse[0m...
+[    6.915034] systemd[1]: File System Check on Root Device was skipped because of an unmet condition check (ConditionPathIsReadWrite=!/).
+[    6.993320] systemd[1]: Starting Journal Service...
+         Starting [0;1;39mJournal Service[0m...
+[    6.995780] agent_sensor: loading out-of-tree module taints kernel.
+[    7.002338] agent-sensor agent-sensor: rev=2 label=evb-temp gain=250
+[    7.013021] systemd[1]: Starting Generate network units from Kernel command line...
+         Starting [0;1;39mGenerate network units from Kernel command line[0m...
+[    7.033085] systemd[1]: Starting Remount Root and Kernel File Systems...
+         Starting [0;1;39mRemount Root and Kernel File Systems[0m...
+[    7.360082] systemd[1]: Starting Apply Kernel Variables...
+         Starting [0;1;39mApply Kernel Variables[0m...
+[    7.783296] systemd[1]: Starting Create Static Device Nodes in /dev gracefully...
+         Starting [0;1;39mCreate Static Device Nodes in /dev gracefully[0m...
+[    8.021593] agent-sensor agent-sensor: evb-temp sample=10500
+[    8.108993] systemd[1]: Starting Load udev Rules from Credentials...
+         Starting [0;1;39mLoad udev Rules from Credentials[0m...
+[    8.284063] systemd[1]: Starting Coldplug All udev Devices...
+         Starting [0;1;39mColdplug All udev Devices[0m...
+[    8.349836] systemd[1]: Mounted Kernel Debug File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mKernel Debug File System[0m.
+[    8.383010] systemd[1]: Mounted Kernel Trace File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mKernel Trace File System[0m.
+[    8.385067] systemd[1]: Mounted Temporary Directory /tmp.
+[[0;32m  OK  [0m] Mounted [0;1;39mTemporary Directory /tmp[0m.
+[    8.390918] systemd[1]: modprobe@agent-sensor.service: Deactivated successfully.
+[    8.426006] systemd[1]: Finished Load Kernel Module agent-sensor.
+[[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Module agent-sensor[0m.
+[    8.450719] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[    8.685154] systemd[1]: Finished Load Kernel Module configfs.
+[[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Module configfs[0m.
+[    8.906770] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[    8.909195] systemd[1]: Finished Load Kernel Module efi_pstore.
+[[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Module efi_pstore[0m.
+[    8.925818] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[    8.928153] systemd[1]: Finished Load Kernel Module fuse.
+[[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Module fuse[0m.
+[    8.983062] systemd[1]: Finished Generate network units from Kernel command line.
+[[0;32m  OK  [0m] Finished [0;1;39mGenerate network units from Kernel command line[0m.
+[    9.012521] systemd[1]: Finished Remount Root and Kernel File Systems.
+[[0;32m  OK  [0m] Finished [0;1;39mRemount Root and Kernel File Systems[0m.
+[    9.018543] systemd[1]: Reached target Preparation for Network.
+[[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Network[0m.
+[    9.021420] systemd[1]: FUSE Control File System was skipped because of an unmet condition check (ConditionPathExists=/sys/fs/fuse/connections).
+[    9.052843] systemd[1]: Mounting Kernel Configuration File System...
+         Mounting [0;1;39mKernel Configuration File System[0m...
+[    9.103272] systemd[1]: Starting Rebuild Hardware Database...
+         Starting [0;1;39mRebuild Hardware Database[0m...
+[    9.104355] systemd[1]: Platform Persistent Storage Archival was skipped because of an unmet condition check (ConditionDirectoryNotEmpty=/sys/fs/pstore).
+[    9.127182] systemd[1]: Finished Apply Kernel Variables.
+[[0;32m  OK  [0m] Finished [0;1;39mApply Kernel Variables[0m.
+[    9.167525] systemd[1]: Finished Create Static Device Nodes in /dev gracefully.
+[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
+[    9.211449] systemd-journald[161]: Collecting audit messages is disabled.
+[    9.233107] systemd[1]: Starting Create System Users...
+         Starting [0;1;39mCreate System Users[0m...
+[    9.272332] systemd[1]: Finished Load udev Rules from Credentials.
+[[0;32m  OK  [0m] Finished [0;1;39mLoad udev Rules from Credentials[0m.
+[    9.330265] systemd[1]: Mounted Kernel Configuration File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mKernel Configuration File System[0m.
+[    9.352374] systemd[1]: Finished Rebuild Hardware Database.
+[[0;32m  OK  [0m] Finished [0;1;39mRebuild Hardware Database[0m.
+[    9.586394] systemd[1]: Finished Create System Users.
+[[0;32m  OK  [0m] Finished [0;1;39mCreate System Users[0m.
+[    9.630628] systemd[1]: Starting Network Name Resolution...
+         Starting [0;1;39mNetwork Name Resolution[0m...
+[    9.672952] systemd[1]: Starting Network Time Synchronization...
+         Starting [0;1;39mNetwork Time Synchronization[0m...
+[    9.693005] systemd[1]: Starting Create Static Device Nodes in /dev...
+         Starting [0;1;39mCreate Static Device Nodes in /dev[0m...
+[    9.763439] systemd[1]: Started Journal Service.
+[[0;32m  OK  [0m] Started [0;1;39mJournal Service[0m.
+         Starting [0;1;39mFlush Journal to Persistent Storage[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Local File Systems[0m.
+[   10.127692] systemd-journald[161]: Received client request to flush runtime journal.
+         Mounting [0;1;39m/var/volatile[0m...
+[   10.156236] systemd-journald[161]: Failed to open system journal: Address family not supported by protocol
+         Starting [0;1;39mRule-based Manager for Device Events and Files[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mFlush Journal to Persistent Storage[0m.
+[[0;32m  OK  [0m] Mounted [0;1;39m/var/volatile[0m.
+         Starting [0;1;39mLoad/Save OS Random Seed[0m...
+[[0;32m  OK  [0m] Reached target [0;1;39mLocal File Systems[0m.
+         Starting [0;1;39mCreate System Files and Directories[0m...
+[[0;32m  OK  [0m] Started [0;1;39mNetwork Time Synchronization[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSystem Time Set[0m.
+[[0;32m  OK  [0m] Started [0;1;39mNetwork Name Resolution[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mHost and Network Name Lookups[0m.
+[[0;32m  OK  [0m] Started [0;1;39mRule-based Manager for Device Events and Files[0m.
+         Starting [0;1;39mNetwork Configuration[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mCreate System Files and Directories[0m.
+         Starting [0;1;39mRebuild Journal Catalog[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mColdplug All udev Devices[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mRebuild Journal Catalog[0m.
+         Starting [0;1;39mUpdate is Completed[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mUpdate is Completed[0m.
+[[0;32m  OK  [0m] Started [0;1;39mNetwork Configuration[0m.
+[   12.966224] ftgmac100 1e680000.ethernet eth1: Link is Up - 100Mbps/Full - flow control rx/tx
+[   13.092222] ftgmac100 1e660000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[   13.132381] ftgmac100 1e670000.ethernet eth2: Link is Up - 100Mbps/Full - flow control rx/tx
+[   13.163225] ftgmac100 1e690000.ethernet eth3: Link is Up - 100Mbps/Full - flow control rx/tx
+[[0;32m  OK  [0m] Found device [0;1;39m/dev/ttyS4[0m.
+[[0;32m  OK  [0m] Found device [0;1;39m/sys/subsystem/net/devices/eth0[0m.
+[   14.131833] random: crng init done
+[[0;32m  OK  [0m] Finished [0;1;39mLoad/Save OS Random Seed[0m.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/sysfs-led[0m.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/xyz.openbmc_project.Hwmon[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mNetwork[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mHardware activated USB gadget[0m.
+         Starting [0;1;39mLoad Kernel Module efi_pstore[0m...
+         Starting [0;1;39mLoad Kernel Module fuse[0m...
+         Starting [0;1;39mEnable Persistent Storage in systemd-networkd[0m...
+         Starting [0;1;39mWait for Network to be Configured[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Module fuse[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Module efi_pstore[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSystem Initialization[0m.
+[[0;32m  OK  [0m] Started [0;1;39mDaily rotation of log files[0m.
+[[0;32m  OK  [0m] Started [0;1;39mDaily Cleanup of Temporary Directories[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mTimer Units[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mAvahi mDNS/DNS-SD Stack Activation Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mBMC Webserver socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mD-Bus System Message Bus Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mdropbear.socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mPhosphor Host Console SSH Per-Connection socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mphosphor-ipmi-net@eth0.socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mHostname Service Socket[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSocket Units[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mBasic System[0m.
+         Starting [0;1;39mAvahi mDNS/DNS-SD Stack[0m...
+[[0;32m  OK  [0m] Started [0;1;39mStart bmcweb server[0m.
+         Starting [0;1;39mClear one time boot overrides[0m...
+         Starting [0;1;39mSSH Key Generation[0m...
+         Starting [0;1;39mMCTP control protocol daemon[0m...
+[[0;32m  OK  [0m] Started [0;1;39mPhosphor Dump core monitor.[0m.
+         Starting [0;1;39mOpenBMC ipKVM daemon[0m...
+[[0;32m  OK  [0m] Started [0;1;39mPhosphor certificate manager for authority[0m.
+[[0;32m  OK  [0m] Started [0;1;39mPhosphor certificate manager for bmcweb[0m.
+[[0;32m  OK  [0m] Started [0;1;39mPhosphor certificate manager for nslcd[0m.
+         Starting [0;1;39mBMC health monitoring[0m...
+         Starting [0;1;39mPhosphor Sysfs LED Controller[0m...
+         Starting [0;1;39mDaemon to control service configuration[0m...
+         Starting [0;1;39mPermit User Sessions[0m...
+         Starting [0;1;39mEnable Linux trace events in the boot loader[0m...
+         Starting [0;1;39mPhosphor Dump Manager[0m...
+         Starting [0;1;39mPhosphor Inventory Manager[0m...
+         Starting [0;1;39mPhosphor Log Manager[0m...
+         Starting [0;1;39mPhosphor Network Manager[0m...
+         Starting [0;1;39mPhosphor DBus Service Discovery Manager[0m...
+         Starting [0;1;39mPhosphor Settings Daemon[0m...
+         Starting [0;1;39mPhosphor Download Manager[0m...
+         Starting [0;1;39mPhosphor Software Manager[0m...
+         Starting [0;1;39mPhosphor Chassis0 State Manager[0m...
+         Starting [0;1;39mRsyslog config updater[0m...
+[   17.134961] sdhci-aspeed 1e740100.sdhci: Configured for slot 0
+[   17.137492] sdhci-aspeed 1e740200.sdhci: Configured for slot 1
+         Starting [0;1;39mTelemetry[0m...
+         Starting [0;1;39mPhosphor User Manager[0m...
+[   17.299413] mmc1: SDHCI controller on 1e740100.sdhci [1e740100.sdhci] using ADMA
+[   17.330213] mmc2: SDHCI controller on 1e740200.sdhci [1e740200.sdhci] using ADMA
+[[0;32m  OK  [0m] Finished [0;1;39mEnable Persistent Storage in systemd-networkd[0m.
+[[0;32m  OK  [0m] Started [0;1;39mOpenBMC ipKVM daemon[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mPermit User Sessions[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mEnable Linux trace events in the boot loader[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mClear one time boot overrides[0m.
+         Starting [0;1;39mD-Bus System Message Bus[0m...
+[[0;32m  OK  [0m] Started [0;1;39mSerial Getty on ttyS4[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mLogin Prompts[0m.
+[[0;32m  OK  [0m] Started [0;1;39mD-Bus System Message Bus[0m.
+[[0;32m  OK  [0m] Started [0;1;39mTelemetry[0m.
+[[0;32m  OK  [0m] Started [0;1;39mPhosphor Settings Daemon[0m.
+[[0;32m  OK  [0m] Started [0;1;39mBMC health monitoring[0m.
+[[0;32m  OK  [0m] Started [0;1;39mDaemon to control service configuration[0m.
+[[0;32m  OK  [0m] Started [0;1;39mMCTP control protocol daemon[0m.
+[[0;32m  OK  [0m] Started [0;1;39mAvahi mDNS/DNS-SD Stack[0m.
+[[0;32m  OK  [0m] Started [0;1;39mPhosphor Sysfs LED Controller[0m.
+[[0;32m  OK  [0m] Started [0;1;39mPhosphor Download Manager[0m.
+[[0;32m  OK  [0m] Started [0;1;39mRsyslog config updater[0m.
+[[0;32m  OK  [0m] Started [0;1;39mPhosphor Dump Manager[0m.
+[[0;32m  OK  [0m] Started [0;1;39mPhosphor Log Manager[0m.
+[[0;32m  OK  [0m] Started [0;1;39mPhosphor DBus Service Discovery Manager[0m.
+[[0;32m  OK  [0m] Started [0;1;39mPhosphor Inventory Manager[0m.
+[[0;32m  OK  [0m] Started [0;1;39mPhosphor User Manager[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mMCTP infrastructure active[0m.
+[[0;32m  OK  [0m] Started [0;1;39mphosphor systemd target monitor[0m.
+[[0;32m  OK  [0m] Started [0;1;39mSensor Monitor[0m.
+         Starting [0;1;39mPhosphor Sysfs - Add LED[0m...
+         Starting [0;1;39mPhosphor Sysfs - Add LED[0m...
+         Starting [0;1;39mPhosphor Sysfs - Add LED[0m...
+         Starting [0;1;39mPhosphor LED Group Management Daemon[0m...
+         Starting [0;1;39mWait for /org/openbmc/control/power0[0m...
+         Starting [0;1;39mWait for /xyz/openbmc_project/control/host0/auto_reboot[0m...
+         Starting [0;1;39mWait for /xyz/openbmc_project/control/host0/boot/one_time[0m...
+         Starting [0;1;39mWait for /xyz/openbmc_project/control/host0/boot[0m...
+         Starting [0;1;39mWait for /xyz/openbmc_pro…ntrol/host0/power_restore_policy[0m...
+         Starting [0;1;39mWait for /xyz/openbmc_pro…t/control/host0/restriction_mode[0m...
+         Starting [0;1;39mWait for /xyz/openbmc_project/state/bmc0[0m...
+         Starting [0;1;39mWait for /xyz/openbmc_project/state/host0[0m...
+         Starting [0;1;39mWait for /xyz/openbmc_project/time/sync_method[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mWait for Network to be Configured[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mPhosphor Sysfs - Add LED[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mPhosphor Sysfs - Add LED[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mPhosphor Sysfs - Add LED[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mWait for /xyz/openbmc_project/control/host0/auto_reboot[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mWait for /xyz/openbmc_project/control/host0/boot/one_time[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mWait for /xyz/openbmc_project/control/host0/boot[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mWait for /xyz/openbmc_pro…control/host0/power_restore_policy[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mWait for /xyz/openbmc_project/control/host0/restriction_mode[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mWait for /xyz/openbmc_project/time/sync_method[0m.
+[[0;32m  OK  [0m] Started [0;1;39mPhosphor Chassis0 State Manager[0m.
+[[0;32m  OK  [0m] Started [0;1;39mPhosphor Software Manager[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mNetwork is Online[0m.
+         Starting [0;1;39mWait for /xyz/openbmc_project/state/chassis0[0m...
+         Starting [0;1;39mPhosphor Inband IPMI[0m...
+         Starting [0;1;39mSystem Logging Service[0m...
+         Starting [0;1;39mHostname Service[0m...
+         Starting [0;1;39mPhosphor BMC State Manager[0m...
+         Starting [0;1;39mPhosphor Time Manager daemon[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mWait for /xyz/openbmc_project/state/chassis0[0m.
+[[0;32m  OK  [0m] Started [0;1;39mSystem Logging Service[0m.
+         Starting [0;1;39mTime & Date Service[0m...
+[[0;32m  OK  [0m] Started [0;1;39mPhosphor BMC State Manager[0m.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Phosphor OpenBMC (Phosphor OpenBMC Project Reference Distro) nodistro.0 evb-ast2600 ttyS4
+
+evb-ast2600 login: root
+root
+Password: 0penBmc
+
+7[r[999;999H[6nroot@evb-ast2600:~# dmesg | grep agent-sensor | sed 's/^/@@ /'
+dmesg | grep agent-sensor | sed 's/^/@@ /'
+@@ [    6.733923] systemd[1]: Starting Load Kernel Module agent-sensor...
+@@ [    7.002338] agent-sensor agent-sensor: rev=2 label=evb-temp gain=250
+@@ [    8.021593] agent-sensor agent-sensor: evb-temp sample=10500
+@@ [    8.390918] systemd[1]: modprobe@agent-sensor.service: Deactivated successfully.
+@@ [    8.426006] systemd[1]: Finished Load Kernel Module agent-sensor.
+root@evb-ast2600:~# 

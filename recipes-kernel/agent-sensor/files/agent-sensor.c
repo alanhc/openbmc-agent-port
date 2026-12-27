@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
  * agent-sensor: minimal platform driver used to demo agent-assisted porting.
- * Written against Linux 6.6 APIs.
+ * Written against Linux 6.12 APIs.
  */
 #include <linux/module.h>
 #include <linux/of.h>
@@ -9,20 +9,20 @@
 #include <linux/string.h>
 #include <linux/timer.h>
 
-#define DRV_REV 1
+#define DRV_REV 2
 
 struct agent_sensor {
 	struct device *dev;
 	struct timer_list timer;
 	char label[16];
-	u32 scale;
+	u32 gain;
 };
 
 static void agent_sensor_sample(struct timer_list *t)
 {
 	struct agent_sensor *as = from_timer(as, t, timer);
 
-	dev_info(as->dev, "%s sample=%u\n", as->label, 42 * as->scale);
+	dev_info(as->dev, "%s sample=%u\n", as->label, 42 * as->gain);
 }
 
 static int agent_sensor_probe(struct platform_device *pdev)
@@ -37,25 +37,24 @@ static int agent_sensor_probe(struct platform_device *pdev)
 
 	as->dev = &pdev->dev;
 	of_property_read_string(np, "label", &label);
-	strlcpy(as->label, label, sizeof(as->label));
-	if (of_property_read_u32(np, "demo,scale", &as->scale))
-		return dev_err_probe(&pdev->dev, -EINVAL, "missing demo,scale\n");
+	strscpy(as->label, label, sizeof(as->label));
+	if (of_property_read_u32(np, "demo,gain", &as->gain))
+		return dev_err_probe(&pdev->dev, -EINVAL, "missing demo,gain\n");
 
 	platform_set_drvdata(pdev, as);
 	timer_setup(&as->timer, agent_sensor_sample, 0);
 	mod_timer(&as->timer, jiffies + HZ);
 
-	dev_info(&pdev->dev, "rev=%d label=%s scale=%u\n",
-		 DRV_REV, as->label, as->scale);
+	dev_info(&pdev->dev, "rev=%d label=%s gain=%u\n",
+		 DRV_REV, as->label, as->gain);
 	return 0;
 }
 
-static int agent_sensor_remove(struct platform_device *pdev)
+static void agent_sensor_remove(struct platform_device *pdev)
 {
 	struct agent_sensor *as = platform_get_drvdata(pdev);
 
 	del_timer_sync(&as->timer);
-	return 0;
 }
 
 static const struct of_device_id agent_sensor_of_match[] = {
