@@ -1,6 +1,8 @@
 From: agent-port demo <demo@example.com>
 Subject: [PATCH] ARM: dts: aspeed: ast2600-evb: add agent-sensor node
 
+Upstream-Status: Inappropriate [demo device, not real hardware]
+
 ---
  arch/arm/boot/dts/aspeed/aspeed-ast2600-evb.dts | 6 ++++++
  1 file changed, 6 insertions(+)
