@@ -4,20 +4,21 @@ Subject: [PATCH] ARM: dts: aspeed: ast2600-evb: add agent-sensor node
 Upstream-Status: Inappropriate [demo device, not real hardware]
 
 ---
- arch/arm/boot/dts/aspeed/aspeed-ast2600-evb.dts | 6 ++++++
- 1 file changed, 6 insertions(+)
+ arch/arm/boot/dts/aspeed/aspeed-ast2600-evb.dts | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/arch/arm/boot/dts/aspeed/aspeed-ast2600-evb.dts b/arch/arm/boot/dts/aspeed/aspeed-ast2600-evb.dts
 --- a/arch/arm/boot/dts/aspeed/aspeed-ast2600-evb.dts
 +++ b/arch/arm/boot/dts/aspeed/aspeed-ast2600-evb.dts
-@@ -10,6 +10,12 @@
+@@ -10,6 +10,13 @@
  	model = "AST2600 EVB";
  	compatible = "aspeed,ast2600-evb", "aspeed,ast2600";
  
 +	agent-sensor {
 +		compatible = "demo,agent-sensor";
-+		label = "evb-temp";
++		label = "bmc-inlet";
 +		demo,gain = <250>;
++		demo,offset = <7>;
 +	};
 +
  	aliases {

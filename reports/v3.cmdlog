@@ -1,0 +1,7 @@
+2026-12-28T19:02:49+08:00	0	28s	bitbake -p
+2026-12-28T19:14:00+08:00	0	665s	bitbake linux-aspeed -c patch
+2026-12-28T19:22:46+08:00	1	521s	bitbake agent-sensor -c compile -f
+2026-12-28T19:23:07+08:00	1	9s	bitbake agent-sensor -c compile -f
+2026-12-28T19:23:16+08:00	0	9s	bitbake agent-sensor -c compile -f
+2026-12-28T20:17:33+08:00	0	3253s	bitbake obmc-phosphor-image
+2026-12-28T20:18:32+08:00	0	54s	$SKILL_SCRIPTS/boot-check.py $BUILDDIR/tmp/deploy/images/evb-ast2600/obmc-phosphor-image-evb-ast2600.static.mtd $LAYER/reports/v3-boot.log "rev=3 label=bmc-inlet gain=250 offset=7" "bmc-inlet sample=10507"
